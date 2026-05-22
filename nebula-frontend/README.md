@@ -1,65 +1,56 @@
-# nebula-frontend
+# Nebula Frontend
 
-Componente frontend de Nebula para SmartLogix — DSY1106 Desarrollo Fullstack III.
+Componente frontend de la plataforma **Nebula** para SmartLogix.  
+Construido con **React 19 + Vite**, empaquetado como módulo NPM.
 
-## Stack
-- React 19 + Vite
-- React Router v6
-- Axios
-- CSS Variables (sin librerías de UI)
+## Tecnologías
+- React 19 + React Router v7
+- Vite 8
+- Axios (comunicación con el BFF)
+- CSS Variables (design system propio)
+
+## Patrones implementados
+| Patrón | Archivo | Descripción |
+|---|---|---|
+| Factory Method | `src/utils/EntityFactory.js` | Crea Producto y Pedido con validación centralizada |
+| Observer | `src/hooks/useSystemObserver.js` | Logs reactivos y notificaciones toast en tiempo real |
+| Container/Presenter | `src/config/AppContext.jsx` | Separa lógica de estado de la capa de presentación |
+
+## Requisitos
+- Node.js 18+
+- npm 9+
 
 ## Instalación
-
 ```bash
 npm install
 ```
 
-## Desarrollo
-
+## Ejecución en desarrollo
 ```bash
 npm run dev
 ```
+Abre http://localhost:5173
 
-Acceder en `http://localhost:5173`
-
-**Credenciales demo:**
+**Credenciales de demo:**
 - Correo: `admin@smartlogix.cl`
-- Contraseña: `admin123`
+- Contraseña: `nebula2024`
 
-## Producción
-
+## Build producción
 ```bash
 npm run build
 ```
 
-## Variables de entorno
-
-Crear `.env.local`:
-```
-VITE_BFF_URL=http://localhost:8080/api
-```
-
-Por defecto usa `MOCK_MODE=true` (sin necesidad de backend).
-
 ## Estructura
-
 ```
 src/
-├── f-componentes/      # Componentes UI
-│   ├── f-comun/        # Reutilizables (Layout, Sidebar, EstadoBadge)
-│   └── f-vistas/       # Páginas (Login, Dashboard, Inventario, Pedidos)
-├── f-estilos/          # CSS global y por módulo
-├── m-modelos/          # Tipos y constantes de dominio
-├── s-servicios/        # Llamadas a API (inventarioService, pedidoService)
-├── u-utils/            # Hooks personalizados y factories
-└── c-config/           # Configuración de axios
+├── components/common/   # Badge, Button, Input, Modal
+├── config/              # AppContext (estado global)
+├── hooks/               # useSystemObserver (Observer)
+├── pages/               # Login, Dashboard, Inventario, Pedidos
+├── services/            # api.js (axios → BFF :8080)
+├── styles/              # variables.css, global.css
+└── utils/               # EntityFactory (Factory Method)
 ```
 
-## Patrones de diseño implementados
-
-| Patrón | Dónde |
-|---|---|
-| Factory Method | `u-utils/fabricas.js` — ProductoFactory, PedidoFactory |
-| Observer / Custom Hook | `u-utils/hooks.js` — useInventario, usePedidos |
-| Container / Presenter | `InventarioContainer + InventarioVista`, `PedidosContainer + PedidosVista` |
-| Repository (Service Layer) | `s-servicios/` — abstrae el origen de datos |
+## Deploy (Vercel)
+El archivo `vercel.json` está preconfigurado. Conecta el repo en vercel.com y despliega directamente.
