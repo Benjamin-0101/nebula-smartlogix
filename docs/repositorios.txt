@@ -1,0 +1,54 @@
+═══════════════════════════════════════════════════════
+  NEBULA — SmartLogix · DSY1106 Desarrollo Fullstack III
+  Evaluación Parcial N°2
+═══════════════════════════════════════════════════════
+
+REPOSITORIO PRINCIPAL
+─────────────────────
+URL: https://github.com/Benjamin-0101/nebula-smartlogix
+Descripción: Monorepo con todos los componentes del proyecto Nebula.
+             Incluye frontend React, BFF, microservicios y arquetipo Maven.
+
+RAMAS (Git Flow)
+────────────────
+main              → versión estable / producción (release v1.0.0)
+develop           → rama de integración del equipo
+feature/frontend  → desarrollo del componente frontend React
+feature/bff-backend → desarrollo del BFF Spring Boot + tests
+feature/microservicios → desarrollo de ms-inventario y ms-pedidos
+release/v1.0      → rama de preparación para entrega
+
+COMPONENTES
+───────────
+nebula-frontend/
+  Tipo: Componente NPM (React 19 + Vite)
+  Puerto: 5173 (dev) / 5174 (si 5173 ocupado)
+  Ruta en repo: /nebula-frontend
+
+nebula-bff/
+  Tipo: Backend For Frontend (Spring Boot 3.3, Java 21)
+  Puerto: 8080
+  Tests: 24 unitarios (JUnit 5 + Mockito)
+  Ruta en repo: /nebula-bff
+
+nebula-ms-inventario/
+  Tipo: Microservicio de Inventario (Spring Boot 3.3, Java 21)
+  Puerto: 8081
+  Ruta en repo: /nebula-ms-inventario
+
+nebula-ms-pedidos/
+  Tipo: Microservicio de Pedidos (Spring Boot 3.3, Java 21)
+  Puerto: 8082
+  Ruta en repo: /nebula-ms-pedidos
+
+nebula-archetype/
+  Tipo: Arquetipo Maven base para microservicios
+  Ruta en repo: /nebula-archetype
+
+PATRONES IMPLEMENTADOS
+──────────────────────
+1. Factory Method   → nebula-bff/src/.../factory/EntityFactory.java
+                    → nebula-frontend/src/utils/EntityFactory.js
+2. Repository       → nebula-bff/src/.../repository/ProductoRepository.java
+3. Observer         → nebula-frontend/src/hooks/useSystemObserver.js
+4. Circuit Breaker  → nebula-bff/src/.../service/CircuitBreakerDemoService.java
