@@ -1,0 +1,132 @@
+.inventario { padding: var(--spacing-2xl); display: flex; flex-direction: column; gap: var(--spacing-xl); }
+
+/* ── Header ───────────────────────────────────────────────── */
+.inv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+}
+.inv-title  { font-size: var(--font-size-xl); font-weight: 800; color: var(--color-text-primary); }
+.inv-sub    { font-size: var(--font-size-sm); color: var(--color-text-tertiary); margin-top: 2px; }
+
+/* ── Toolbar ──────────────────────────────────────────────── */
+.inv-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+.inv-filters { display: flex; gap: var(--spacing-xs); }
+.inv-filter {
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  background: transparent;
+  border: 1px solid var(--color-border-medium);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  letter-spacing: 0.05em;
+}
+.inv-filter:hover { border-color: var(--color-border-strong); color: var(--color-text-primary); }
+.inv-filter--active { background: var(--color-info-dim); border-color: var(--color-info); color: var(--color-info); }
+.inv-filter--critico.inv-filter--active { background: var(--color-danger-dim); border-color: var(--color-danger); color: var(--color-danger); }
+
+.inv-search-wrap { flex: 1; max-width: 280px; }
+
+/* ── Stats bar ────────────────────────────────────────────── */
+.inv-stats {
+  display: flex;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-md) var(--spacing-xl);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-medium);
+  border-radius: var(--radius-md);
+}
+.inv-stat { display: flex; flex-direction: column; gap: 2px; }
+.inv-stat-val { font-family: var(--font-mono); font-size: var(--font-size-lg); font-weight: 800; color: var(--color-text-primary); }
+.inv-stat-val--danger  { color: var(--color-danger);  }
+.inv-stat-val--success { color: var(--color-success); }
+.inv-stat-lbl { font-size: var(--font-size-xs); color: var(--color-text-muted); }
+
+/* ── Table ────────────────────────────────────────────────── */
+.inv-table-wrap {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-medium);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.inv-table { width: 100%; border-collapse: collapse; }
+.inv-table thead { background: var(--color-bg-tertiary); }
+.inv-table th {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  text-align: left;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--color-border-medium);
+  white-space: nowrap;
+}
+.inv-table td {
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-border-subtle);
+  vertical-align: middle;
+}
+.inv-table tbody tr:last-child td { border-bottom: none; }
+.inv-table tbody tr { transition: background var(--transition-fast); }
+.inv-table tbody tr:hover { background: var(--color-bg-elevated); }
+.inv-table tbody tr.row--critico { background: rgba(248,81,73,0.04); }
+.inv-table tbody tr.row--critico:hover { background: rgba(248,81,73,0.08); }
+
+.cell-sku   { font-family: var(--font-mono); font-size: var(--font-size-xs); color: var(--color-info); font-weight: 600; }
+.cell-name  { font-weight: 600; color: var(--color-text-primary); }
+.cell-num   { font-family: var(--font-mono); font-size: var(--font-size-sm); }
+.cell-num--danger  { color: var(--color-danger);  font-weight: 700; }
+.cell-num--normal  { color: var(--color-success); }
+
+/* ── Stock bar ────────────────────────────────────────────── */
+.stock-bar-wrap { display: flex; align-items: center; gap: var(--spacing-sm); }
+.stock-bar-track {
+  flex: 1;
+  height: 6px;
+  background: var(--color-bg-elevated);
+  border-radius: 3px;
+  overflow: hidden;
+  min-width: 60px;
+}
+.stock-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width var(--transition-base);
+}
+.stock-bar-fill--danger  { background: var(--color-danger);  }
+.stock-bar-fill--warning { background: var(--color-warning); }
+.stock-bar-fill--success { background: var(--color-success); }
+
+/* ── Reabastecer form ─────────────────────────────────────── */
+.reabast-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-md);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+}
+.reabast-info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-sm);
+}
+.reabast-info-label { color: var(--color-text-muted); }
+.reabast-info-val   { color: var(--color-text-primary); font-weight: 600; font-family: var(--font-mono); }
+.reabast-info-val--danger { color: var(--color-danger); }
+
+.reabast-actions { display: flex; gap: var(--spacing-md); justify-content: flex-end; }
