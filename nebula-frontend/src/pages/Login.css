@@ -1,0 +1,106 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Starfield ─────────────────────────────────────────────── */
+.stars-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: parpadeo var(--transition-slow) ease-in-out infinite;
+}
+
+/* ── Nebula glow ──────────────────────────────────────────── */
+.nebula-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 60%, rgba(0, 184, 255, 0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 35% at 80% 30%, rgba(0, 255, 170, 0.05) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 55% 80%, rgba(255, 170, 0, 0.04) 0%, transparent 60%);
+}
+
+/* ── Card ─────────────────────────────────────────────────── */
+.login-card {
+  position: relative;
+  z-index: 10;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-medium);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-3xl);
+  width: 100%;
+  max-width: 380px;
+  box-shadow: var(--shadow-lg), 0 0 60px rgba(0, 184, 255, 0.06);
+  animation: animate-fadeIn 0.6s ease-out;
+}
+
+.login-logo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.login-logo-icon {
+  font-size: 2.5rem;
+  color: var(--color-info);
+  text-shadow: 0 0 20px var(--color-info), 0 0 40px rgba(0, 184, 255, 0.4);
+  animation: nebulaFloat 3s ease-in-out infinite;
+  line-height: 1;
+}
+
+.login-logo-title {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  background: linear-gradient(135deg, var(--color-info), var(--color-success));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.login-logo-sub {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--color-text-muted);
+}
+
+.login-form { display: flex; flex-direction: column; gap: var(--spacing-md); }
+
+.login-divider {
+  height: 1px;
+  background: var(--color-border-subtle);
+  margin: var(--spacing-xs) 0;
+}
+
+.login-error {
+  font-size: var(--font-size-xs);
+  color: var(--color-danger);
+  text-align: center;
+  padding: var(--spacing-sm);
+  background: var(--color-danger-dim);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-sm);
+}
+
+.login-hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-top: var(--spacing-xs);
+}
